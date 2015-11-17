@@ -93,7 +93,7 @@ Pour la composition, ces deux conditions doivent être vérifiées :
 -  La même enveloppe de type M pour les deux Kleisli
 -  Le type d’arrivé de la fonction du premier Kleisli doit être le type de départ de la fonction du second Kleisli.
 
-Donc, on pourrait très bien composer les fonctions divisionK et logarithmeK d'une manière assez simple en utilisant l'opérateur compose ou <=< de Kleisli :
+Donc, on pourrait très bien composer les fonctions divisionK et logarithmeK d'une manière assez simple en utilisant l'opérateur compose ou _<=<_ de Kleisli :
 ```
 val compositionK = logarithmeK <=< divisionK
 ```
@@ -101,7 +101,7 @@ ou avec la fonction compose de kleisli :
 ```
 val compositionK = logarithmeK compose divisionK
 ```
-Si on voudrait s'approcher d'une écriture qui reflète le plus l'ordre de l'exécution des fonctions on pourrait envisager d'utiliser l'opérateur >=> de Kleisli :
+Si on voudrait s'approcher d'une écriture qui reflète le plus l'ordre de l'exécution des fonctions on pourrait envisager d'utiliser l'opérateur _>=>_ de Kleisli :
 ```
 val compositionK = divisionK >=> logarithmeK
 ```
@@ -110,7 +110,7 @@ ou avec la fonction andThen de kleisli
 val compositionK = divisionK andThen logarithmeK
 ```
 
-Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
+Une troisième manière de composition est possible avec l'opérateur _>==>_ et l'opérateur _<==<_ qui est différent des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
 ```
 	val compositionK = divisionK >==> logarithme
 ```
