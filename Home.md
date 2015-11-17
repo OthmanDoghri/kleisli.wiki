@@ -51,7 +51,7 @@ Il est possible de faire cette composition grâce à la fonction flatMap des Opt
 def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
 ```
 
-ou avec le for-comprehension de Scala :
+ou avec for-comprehension de Scala :
 ```
 def composition(x : Double)  : Option[Double] = for{
 						                              y <- division(x)
@@ -59,8 +59,7 @@ def composition(x : Double)  : Option[Double] = for{
                         			               } yield z
 ```
 
-Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f.
-Le but est d’ecrire cette composition sans faire référence aux arguments afin d’arriver à une expression décrite que par des fonctions.
+Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f. Le but est d’ecrire cette composition sans faire référence aux arguments afin d’arriver à une expression décrite que par ses fonctions.
 
 #Méthode de composition de Kleisli
 
