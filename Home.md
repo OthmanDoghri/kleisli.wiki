@@ -114,19 +114,20 @@ Il faudrait donc transformer Kleisli de [Try, Unit, Double] en un Kleisli de [Op
 Kleisli donne la possibilité de faire cette transformation avec la fonction mapK.
 Définissons tout d'abord une fonction paramétrée T : transform[T] qui permettra de partir du type Try[T] vers le type Option[T].
 
->def transform[T]( t : Try[T] ) : Option[T]  = t match {
-                                                                           case Success(e) => Some(e)
-                                                                           case Failure(e) => None
-                                                                      }
+> def transform [T] ( t : Try[T] ) : Option[T]  = t match {
+>                                                                           case Success(e) => Some(e)
+>                                                                           case Failure(e) => None
+>                                                                      }
 
 Par la suite, il suffit de fournir la fonction transform à la fonction mapK afin de créer un Kleisli de [Option, Unit, Double] à partir d’un Kleisli de [Try, Unit, Double].
 Finalement, il ne reste plus que de composer la fonction compositionK avec lireConsoleK transformée avec la fonction transform, on obtient donc Kleisli de [Option, Unit, Double] :
 > val deuxiemeCompositionK =  compositionK <=< (lireConsoleK mapK transform)
 
-Finalement, exécutons deuxiemeCompositionK et comparons son résultat avec r :
+Exécutons deuxiemeCompositionK et comparons son résultat avec compositionK :
 >deuxiemeCompositionK()  //    Entrer une valeur : 2
                                            //    Some(3.912023005428146)
-compositionK(2)        //     Some(3.912023005428146)
+
+>compositionK(2)        //     Some(3.912023005428146)
 
 Conclusion
 ----------------
