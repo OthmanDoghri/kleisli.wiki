@@ -148,8 +148,8 @@ Définissons tout d'abord la fonction paramétrée *transform[T]* qui permet de 
                                                            }
 ```
 
-Par la suite, il suffit de fournir la fonction transform à la fonction mapK afin de créer un Kleisli de [Option, Unit, Double] à partir d’un Kleisli de [Try, Unit, Double].
-Finalement, il ne reste plus que de composer la fonction compositionK avec lireConsoleK transformée avec la fonction transform, on obtient donc Kleisli de [Option, Unit, Double] :
+Par la suite, il suffit de fournir la fonction transform à la fonction *mapK* afin de créer un Kleisli de [Option, Unit, Double] à partir d’un Kleisli de [Try, Unit, Double].
+Finalement, il ne reste que de composer la fonction compositionK avec lireConsoleK transformée avec la fonction transform :
 ```
  val deuxiemeCompositionK =  compositionK <=< (lireConsoleK mapK transform)
 ```
@@ -164,7 +164,7 @@ compositionK(2)         //    Some(3.912023005428146)
 #Conclusion
 
 Dans cet article, on a montré la composition de Kleisli pour des fonctions qui renvoient un Try ou une Option. Il serait possible de réaliser cette composition pour des fonctions qui renvoient d’autres types monadiques comme Future ou Either.
-Sous le capot la composition de Kleisli, il y a des concepts algébriques qui proviennent essentiellement de [la théorie des catégories](https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_cat%C3%A9gories) que je vous invite à découvrir.
+Sous le capot la composition de Kleisli, il y a des concepts algébriques qui proviennent essentiellement de [la théorie des catégories](https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_cat%C3%A9gories) que je vous invite à les découvrir.
 
 #Références
 
