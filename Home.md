@@ -38,8 +38,8 @@ Dans ce qui suit, on va utiliser Scala comme langage de programmation.
 Commençant d’abord par déclarer les fonctions division et logarithme :
 
 ```
- def division( x : Int ) : Option[Double] = if (x != 0) Some( 100 / x ) else None
- def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
+ def division( x : Double ) : Option[Double] = if (x != 0) Some( 100 / x ) else None
+ def logarithme(x : Double) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
 ```
 
 Ces fonctions retournent une [Option](http://www.scala-lang.org/api/current/index.html#scala.Option), qui est une enveloppe de type qui pourrait contenir les deux cas, soit le cas de succès, soit le cas d'échec.
