@@ -50,7 +50,7 @@ Méthode de composition de Kleisli
 -------------------------------------------------
 Kleisli permet de faire composer deux fonctions d’une manière abstraite grâce aux opréateurs qu’il propose.
 En effet, Kleisli est caractérisé par le triplet [M,A,B] tel que :
-- M est une enveloppe de type tel que M[B] sera son le type de retour de la fonction.
+- M est une enveloppe de type tel que M[B] est le type de retour de la fonction.
 - A est le type de départ de la fonction
 - B est le type du résultat en cas de succès.
 
