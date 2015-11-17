@@ -8,13 +8,16 @@ Cependant, comment construire ce pipeline tout en considérant le risque d’éc
 Supposons qu'on voudrait implémenter la composition des deux fonctions suivantes :
 
 ![enter image description here](http://chart.googleapis.com/chart?cht=tx&chl=f%28x%29%20=%20%5Cfrac%7B100%7D%7Bx%7D%20%20%5C:%20%5C:%20avec%20%5C:%20%20x%20%5Cneq%20%200)
+
 ![enter image description here](http://chart.googleapis.com/chart?cht=tx&chl=et%5C:%5C:%20%20%20g%28x%29=Log%28x%29%5C:%20%5C:%20avec%5C:%20%20x%3E%200)
 
 La composition donne la fonction h(x) :
+
 ![enter image description here](http://chart.googleapis.com/chart?cht=tx&chl=h%28x%29=Log%28%5Cfrac%7B100%7D%7Bx%7D%29%20%20%5C:%20avec%20%5C:%20%20x%20%3E%20%200)
 
 Dans cet article, on va essayer d’implémenter cette composition afin d’aboutir à une écriture qui soit équivalente à l’écritue mathématique de composition des fonctions :
 h = g ○ f
+
 Dans ce qui suit, on va utiliser Scala comme langage de programmation.
 
 Définition des fonctions
