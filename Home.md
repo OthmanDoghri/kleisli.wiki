@@ -135,8 +135,9 @@ Définissons un Kleisli *lireConsoleK* :
 val lireConsoleK = Kleisli { lireConsole }
 ```
 
-La fonction lireConsole est du type : Unit => Try[Double] donc on obtient un Kleisli caractérisé par le triplet : [Try, Unit, Double], alors qu'on aimerait bien l’enchaîner avec compositionK, un Kleisli du type : [Option,Double,Double].
+La fonction lireConsole est du type : Unit => Try[Double] donc on obtient un Kleisli caractérisé par le triplet : [Try, Unit, Double], alors qu'on aimerait bien l’enchaîner avec compositionK de type : [Option,Double,Double].
 Il faudrait donc transformer Kleisli de [Try, Unit, Double] en un Kleisli de [Option, Unit, Double].
+
 Kleisli donne la possibilité de faire cette transformation avec la fonction mapK.
 Définissons tout d'abord une fonction paramétrée T : transform[T] qui permettra de partir du type Try[T] vers le type Option[T].
 
