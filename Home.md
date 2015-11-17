@@ -10,7 +10,7 @@
 	- Scala
 	- Langages JVM
 
--	Summary: 
+-	Summary:
 
 ---
 
@@ -149,14 +149,6 @@ Sous le capot la composition de Kleisli, il y a des concepts algébriques qui pr
 BIO
 -----
 Othman DOGHRI est principalement développeur autour des technologies JAVA. Il a participé à l’étude et développement de plusieurs projets de systèmes d’informations. Il est passionné par les nouvelles technologies et intéressé par les paradigmes de programmation, particulièrement la programmation fonctionnelle.
-
-Section
------------
-, Développement
-
-Tag
------
-
 
 Références
 ----------------
