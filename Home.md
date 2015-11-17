@@ -11,6 +11,8 @@
 	- Langages JVM
 
 -	Summary:
+Cet article démontre les différents moyens de compositions des fonctions monadiques et mets l'accent sur la composition de Kleisli loin des fondements théoriques.
+
 
 ---
 
