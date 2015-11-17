@@ -23,7 +23,7 @@ Supposons qu'on voudrait implémenter la composition des deux fonctions suivante
 
 `g(x) = Log(x) avec x > 0`
 
-La composition donne la fonction h(x) :
+La composition donne la fonction *h(x)* :
 
 `h(x) = Log(100/x) avec x > 0`
 
@@ -38,12 +38,10 @@ Commençant d’abord par déclarer les fonctions division et logarithme :
 
 ```
  def division( x : Int ) : Option[Double] =   if (x != 0) Some( 100 / x ) else None
-```
-``` 
  def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
 ```
 
-Ces fonctions retournent une Option, qui est une enveloppe de type qui pourrait contenir les deux cas, soit le cas de succès, soit le cas d'échec.
+Ces fonctions retournent une [Option](http://www.scala-lang.org/api/current/index.html#scala.Option), qui est une enveloppe de type qui pourrait contenir les deux cas, soit le cas de succès, soit le cas d'échec.
 La question qui se pose est : comment composer ces deux fonctions, tout en évitant de gérer à chaque fois le cas d'erreur ?
 
 #Méthodes classiques de composition
