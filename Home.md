@@ -19,13 +19,13 @@ Cependant, comment construire ce pipeline tout en considérant le risque d’éc
 
 Supposons qu'on voudrait implémenter la composition des deux fonctions suivantes :
 
-![enter image description here](f.png)
+`f(x)= 100/x avec x!=0`
 
-![enter image description here](g.png)
+`g(x) = Log(x) avec x > 0`
 
 La composition donne la fonction h(x) :
 
-![enter image description here](h.png)
+`h(x)= Log(100/x) avec x > 0`
 
 Dans cet article, on va essayer d’implémenter cette composition afin d’aboutir à une écriture qui soit équivalente à l’écritue mathématique de composition des fonctions :
 h = g ○ f
@@ -42,7 +42,6 @@ Commençant d’abord par déclarer les fonctions division et logarithme :
 
 Ces fonctions retournent une Option, qui est une enveloppe de type qui pourrait contenir les deux cas, soit le cas de succès, soit le cas d'échec.
 La question qui se pose est : comment composer ces deux fonctions, tout en évitant de gérer à chaque fois le cas d'erreur ?
-
 
 #Méthodes classiques de composition
 
@@ -126,10 +125,12 @@ Il faudrait donc transformer Kleisli de [Try, Unit, Double] en un Kleisli de [Op
 Kleisli donne la possibilité de faire cette transformation avec la fonction mapK.
 Définissons tout d'abord une fonction paramétrée T : transform[T] qui permettra de partir du type Try[T] vers le type Option[T].
 
-> def transform [T] ( t : Try[T] ) : Option[T]  = t match {
->                                                                           case Success(e) => Some(e)
->                                                                           case Failure(e) => None
->                                                                      }
+```
+	def transform [T] ( t : Try[T] ) : Option[T]  = t match {
+                                                  case Success(e) => Some(e)
+                                                  case Failure(e) => None
+                                                            }
+```
 
 Par la suite, il suffit de fournir la fonction transform à la fonction mapK afin de créer un Kleisli de [Option, Unit, Double] à partir d’un Kleisli de [Try, Unit, Double].
 Finalement, il ne reste plus que de composer la fonction compositionK avec lireConsoleK transformée avec la fonction transform, on obtient donc Kleisli de [Option, Unit, Double] :
