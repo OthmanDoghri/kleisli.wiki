@@ -2,7 +2,7 @@ Composition de Kleisli
 ===================  
 
 
-La composition des fonctions est une technique en programmation qui permet de construire des fonctions complexes à partir des fonctions simples. Lors de l’exécution, on aura un pipeline dans lequel le résultat de la première fonction est transmis à la deuxième et ainsi de suite. 
+La composition des fonctions est une technique de programmation qui permet de construire des fonctions complexes à partir des fonctions simples. Lors de l’exécution, on aura un pipeline dans lequel le résultat de la première fonction est transmis à la deuxième et ainsi de suite. 
 Cependant, comment construire ce pipeline tout en considérant le risque d’échec lors de l’exécution des fonctions ?
  
 Supposons qu'on voudrait implémenter la composition des deux fonctions suivantes : 
