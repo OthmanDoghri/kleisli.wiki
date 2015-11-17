@@ -59,7 +59,7 @@ def composition(x : Double)  : Option[Double] = for{
                         			               } yield z
 ```
 
-Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f. Le but est d’ecrire cette composition sans faire référence aux arguments afin d’arriver à une expression décrite que par ses fonctions.
+Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f. Le but est d’écrire cette composition sans faire référence aux arguments afin d’arriver à une expression décrite que par ses fonctions.
 
 #Méthode de composition de Kleisli
 
