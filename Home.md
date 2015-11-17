@@ -32,8 +32,8 @@ h = g ○ f
 
 Dans ce qui suit, on va utiliser Scala comme langage de programmation.
 
-Définition des fonctions
-----------------------------------
+#Définition des fonctions
+
 Commençant d’abord par déclarer les fonctions division et logarithme :
 
 > def division( x : Int ) : Option[Double] =   if (x != 0) Some( 100 / x ) else None
@@ -44,8 +44,8 @@ Ces fonctions retournent une Option, qui est une enveloppe de type qui pourrait 
 La question qui se pose est : comment composer ces deux fonctions, tout en évitant de gérer à chaque fois le cas d'erreur ?
 
 
-Méthodes classiques de composition
-----------------------------------------------------
+#Méthodes classiques de composition
+
 Il est possible de faire cette composition grâce à la fonction flatMap des Options, la composition des deux fonctions division et logarithme peut s’écrire de cette forme :
 > def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
 
@@ -58,8 +58,8 @@ ou avec le for-comprehension de Scala :
 Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f.
 Le but est d’ecrire cette composition sans faire référence aux arguments afin d’arriver à une expression décrite que par des fonctions.
 
-Méthode de composition de Kleisli
--------------------------------------------------
+#Méthode de composition de Kleisli
+
 Kleisli permet de faire composer deux fonctions d’une manière abstraite grâce aux opréateurs qu’il propose.
 En effet, Kleisli est caractérisé par le triplet [M,A,B] tel que :
 - M est une enveloppe de type tel que M[B] est le type de retour de la fonction.
@@ -113,8 +113,8 @@ compositionK(-10)     // renvoie None  (échoue à la deuxième fonction logarit
 compositionK(100)     // renvoie Some(0.0)
 compositionK(2)        // renvoie Some(3.912023005428146)
 
-Transformation de Kleisli
-------------------------------------
+#Transformation de Kleisli
+
 On se suppose maintenant qu’on voudrait lire une valeur de la console et la fournir à compositionK. On suppose qu’on a déjà la fonction lireConsole qui va essayer de lire un Double de la console et renvoie un Try[Double]
 >def lireConsole(u : Unit) : Try [Double] = Try(Console.readLine("Entrer une valeur :").toDouble)
 
@@ -141,13 +141,13 @@ Exécutons deuxiemeCompositionK et comparons son résultat avec compositionK :
 
 >compositionK(2)        //     Some(3.912023005428146)
 
-Conclusion
-----------------
+#Conclusion
+
 Dans cet article, on a montré la composition de Kleisli pour des fonctions qui renvoient un Try ou une Option. Il serait possible de réaliser cette composition pour des fonctions qui renvoient d’autres types monadiques comme Future ou Either.
 Sous le capot la composition de Kleisli, il y a des concepts algébriques qui proviennent essentiellement de [la théorie des catégories](https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_cat%C3%A9gories) que je vous invite à découvrir.
 
-BIO
------
+#BIO
+
 Othman DOGHRI est principalement développeur autour des technologies JAVA. Il a participé à l’étude et développement de plusieurs projets de systèmes d’informations. Il est passionné par les nouvelles technologies et intéressé par les paradigmes de programmation, particulièrement la programmation fonctionnelle.
 
 Références
