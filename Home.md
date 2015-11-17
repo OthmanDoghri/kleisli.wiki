@@ -96,7 +96,7 @@ Donc, on pourrait très bien composer les fonctions divisionK et logarithmeK d'u
 ```
 val compositionK = logarithmeK <=< divisionK
 ```
-ou avec la fonction compose de kleisli
+ou avec la fonction compose de kleisli :
 ```
 val compositionK = logarithmeK compose divisionK
 ```
@@ -109,7 +109,7 @@ ou avec la fonction andThen de kleisli
 val compositionK = divisionK andThen logarithmeK
 ```
 
-Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
+Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différente des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
 ```
 	val compositionK = divisionK >==> logarithme
 ```
@@ -117,9 +117,7 @@ ou
 ```
 val compositionK = logarithmeK  <==< division
 ```
-Il est à noter que toutes les compositions ci dessus vont nous conduire aux mêmes résultats.
-
-Enfin, il ne reste plus que d'appliquer le Kleisli résultant compositionK sur des inputs :
+Il est à noter que toutes les compositions ci-dessus vont nous conduire aux mêmes résultats. Enfin, il ne reste plus que d'appliquer le Kleisli résultant compositionK sur des inputs :
 ```
 	compositionK(0)       // renvoie None  (échoue à la première fonction division)
 	compositionK(-10)     // renvoie None  (échoue à la deuxième fonction logarithme )
