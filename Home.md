@@ -36,9 +36,12 @@ Dans ce qui suit, on va utiliser Scala comme langage de programmation.
 
 Commençant d’abord par déclarer les fonctions division et logarithme :
 
-> def division( x : Int ) : Option[Double] =   if (x != 0) Some( 100 / x ) else None
-
-> def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
+```
+ def division( x : Int ) : Option[Double] =   if (x != 0) Some( 100 / x ) else None
+```
+``` 
+ def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
+```
 
 Ces fonctions retournent une Option, qui est une enveloppe de type qui pourrait contenir les deux cas, soit le cas de succès, soit le cas d'échec.
 La question qui se pose est : comment composer ces deux fonctions, tout en évitant de gérer à chaque fois le cas d'erreur ?
@@ -46,7 +49,9 @@ La question qui se pose est : comment composer ces deux fonctions, tout en évit
 #Méthodes classiques de composition
 
 Il est possible de faire cette composition grâce à la fonction flatMap des Options, la composition des deux fonctions division et logarithme peut s’écrire de cette forme :
-> def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
+```
+def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
+```
 
 ou avec le for-comprehension de Scala :
 ```
@@ -70,8 +75,8 @@ En effet, Kleisli est caractérisé par le triplet [M,A,B] tel que :
 Un Kleisli caractérisé par le triplet [M,A,B] est le résultat d’emballage d’une fonction du type : A => M[B]
 
 En réalité, M[B] est une monade disposant des deux fonctions :
--    unit ou return de type : `A => M[A]`
--    bind de type : `M[A] => (A => M[B]) => M[B]` qui est représentée par la fonction flatMap.
+-    unit ou return de type : `B => M[B]`
+-    bind de type : `M[B] => (B => M[C]) => M[C]` qui est représentée par la fonction flatMap.
 
 Dans la suite, on va utiliser Kleisli de la librairie scalaz qui est une librairie scala dédiée à la programmation fonctionnelle.
 
@@ -89,16 +94,21 @@ Pour la composition, ces deux conditions doivent être vérifiées :
 -  Le type d’arrivé de la fonction du premier Kleisli doit être le type de départ de la fonction du second Kleisli.
 
 Donc, on pourrait très bien composer les fonctions divisionK et logarithmeK d'une manière assez simple en utilisant l'opérateur compose ou <=< de Kleisli :
- >val compositionK = logarithmeK <=< divisionK
-
+```
+val compositionK = logarithmeK <=< divisionK
+```
 ou avec la fonction compose de kleisli
->val compositionK = logarithmeK compose divisionK
-
+```
+val compositionK = logarithmeK compose divisionK
+```
 Si on voudrait s'approcher d'une écriture qui reflète le plus l'ordre de l'exécution des fonctions on pourrait envisager d'utiliser l'opérateur >=> de Kleisli :
->val compositionK = divisionK >=> logarithmeK
-
+```
+val compositionK = divisionK >=> logarithmeK
+```
 ou avec la fonction andThen de kleisli
->val compositionK = divisionK andThen logarithmeK
+```
+val compositionK = divisionK andThen logarithmeK
+```
 
 Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
 ```
