@@ -139,7 +139,7 @@ La fonction lireConsole est du type : Unit => Try[Double] donc on obtient un Kle
 Il faudrait donc transformer Kleisli de [Try, Unit, Double] en un Kleisli de [Option, Unit, Double].
 
 Kleisli donne la possibilité de faire cette transformation avec la fonction mapK.
-Définissons tout d'abord une fonction paramétrée T : transform[T] qui permettra de partir du type Try[T] vers le type Option[T].
+Définissons tout d'abord la fonction paramétrée *transform[T]* qui permet de transformer Try[T] en Option[T] :
 
 ```
 	def transform [T] ( t : Try[T] ) : Option[T]  = t match {
