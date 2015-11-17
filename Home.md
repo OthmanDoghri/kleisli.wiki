@@ -175,4 +175,4 @@ Sous le capot la composition de Kleisli, il y a des concepts algébriques qui pr
 
 #À propos de l'Auteur
 
-Othman DOGHRI est principalement développeur autour des technologies JAVA. Il a participé à l’étude et développement de plusieurs projets de systèmes d’informations. Il est passionné par les nouvelles technologies et intéressé par les paradigmes de programmation, particulièrement la programmation fonctionnelle.
+Othman DOGHRI est principalement développeur autour des technologies JAVA. Il a participé à l’étude et développement de plusieurs projets de systèmes d’information. Il est passionné par les nouvelles technologies et intéressé par les paradigmes de programmation, particulièrement la programmation fonctionnelle.
