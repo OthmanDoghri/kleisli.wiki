@@ -109,7 +109,7 @@ ou avec la fonction andThen de kleisli
 val compositionK = divisionK andThen logarithmeK
 ```
 
-Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différente des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
+Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
 ```
 	val compositionK = divisionK >==> logarithme
 ```
