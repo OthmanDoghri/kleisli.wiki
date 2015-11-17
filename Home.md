@@ -56,9 +56,9 @@ def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
 ou avec le for-comprehension de Scala :
 ```
 def composition(x : Double)  : Option[Double] = for{
-							                 y <- division(x)
-					                     z <- logarithme(y)
-                        			} yield z
+						                              y <- division(x)
+					                                  z <- logarithme(y)
+                        			               } yield z
 ```
 
 Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f.
@@ -83,7 +83,7 @@ Dans la suite, on va utiliser Kleisli de la librairie scalaz qui est une librair
 Dans notre cas, la fonction division est du type : Double => Option[Double] et la fonction logarithme est du type : Double => Option[Double]. Donc on pourrait très bien les emballer dans un type de Kleisli comme suit :
 
 ```
- val divisionK   =  Kleisli {    division    }
+ val divisionK   =  Kleisli {   division   }
 ```
 ```
  val logarithmeK =  Kleisli {  logarithme  }
@@ -126,10 +126,10 @@ Il est à noter que toutes les compositions ci dessus vont nous conduire aux mê
 
 Enfin, il ne reste plus que d'appliquer le Kleisli résultant compositionK sur des inputs :
 ```
-	compositionK(0)     // renvoie None  (échoue à la première fonction division)
+	compositionK(0)       // renvoie None  (échoue à la première fonction division)
 	compositionK(-10)     // renvoie None  (échoue à la deuxième fonction logarithme )
 	compositionK(100)     // renvoie Some(0.0)
-	compositionK(2)        // renvoie Some(3.912023005428146)
+	compositionK(2)       // renvoie Some(3.912023005428146)
 ```
 #Transformation de Kleisli
 
@@ -147,9 +147,9 @@ Définissons tout d'abord une fonction paramétrée T : transform[T] qui permett
 
 ```
 	def transform [T] ( t : Try[T] ) : Option[T]  = t match {
-                                                  case Success(e) => Some(e)
-                                                  case Failure(e) => None
-                                                            }
+                                                           case Success(e) => Some(e)
+                                                           case Failure(e) => None
+                                                           }
 ```
 
 Par la suite, il suffit de fournir la fonction transform à la fonction mapK afin de créer un Kleisli de [Option, Unit, Double] à partir d’un Kleisli de [Try, Unit, Double].
@@ -161,9 +161,9 @@ Finalement, il ne reste plus que de composer la fonction compositionK avec lireC
 Exécutons deuxiemeCompositionK et comparons son résultat avec compositionK :
 ```
 deuxiemeCompositionK()  //    Entrer une valeur : 2
-                                           //    Some(3.912023005428146)
+                        //    Some(3.912023005428146)
 
-compositionK(2)        //     Some(3.912023005428146)
+compositionK(2)         //    Some(3.912023005428146)
 ```
 #Conclusion
 
