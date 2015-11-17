@@ -77,12 +77,10 @@ En réalité, M[B] est une monade disposant des deux fonctions :
 
 Dans la suite, on va utiliser Kleisli de la librairie [scalaz](https://github.com/scalaz/scalaz/blob/series/7.2.x/core/src/main/scala/scalaz/Kleisli.scala) qui est une librairie scala dédiée à la programmation fonctionnelle.
 
-Dans notre cas, la fonction division est du type : Double => Option[Double] et la fonction logarithme est du type : Double => Option[Double]. Donc on pourrait très bien les emballer dans un type de Kleisli comme suit :
+Dans notre cas, la fonction *division* est du type : `Double => Option[Double]` et la fonction *logarithme* est du type : `Double => Option[Double]`. Donc on pourrait très bien les emballer dans un type de Kleisli comme suit :
 
 ```
  val divisionK   =  Kleisli {   division   }
-```
-```
  val logarithmeK =  Kleisli {  logarithme  }
 ```
 
