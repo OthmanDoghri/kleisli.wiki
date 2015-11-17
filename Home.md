@@ -55,6 +55,7 @@ En effet, Kleisli est caractérisé par le triplet [M,A,B] tel que :
 - B est le type du résultat en cas de succès.
 
 Un Kleisli caractérisé par le triplet [M,A,B] est le résultat d’emballage d’une fonction du type : A => M[B]
+
 En réalité, M[B] est une monade disposant des deux fonctions :
 -    unit ou return de type : A => M[A]
 -    bind de type : M[A] => (A => M[B]) => M[B] qui est représentée par la fonction flatMap.
@@ -85,7 +86,7 @@ Si on voudrait s'approcher d'une écriture qui reflète le plus l'ordre de l'ex�
 ou avec la fonction andThen de kleisli
 >val compositionK = divisionK andThen logarithmeK
 
-Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli de [M,A,C]. L'écriture de la fonction résultante devient :
+Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C]. L'écriture de la fonction résultante devient :
 >val compositionK = divisionK >==> logarithme
 
 ou
