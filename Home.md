@@ -28,7 +28,7 @@ La composition donne la fonction *h(x)* :
 
 `h(x) = Log(100/x) avec x > 0`
 
-Dans cet article, on va essayer d’implémenter cette composition afin d’aboutir à une écriture qui soit équivalente à l’écritue mathématique de composition des fonctions :
+Dans cet article, on va essayer d’implémenter cette composition afin d’aboutir à une écriture qui soit équivalente à l’écriture mathématique de composition des fonctions :
 `h = g ○ f`
 
 Dans ce qui suit, on va utiliser Scala comme langage de programmation.
