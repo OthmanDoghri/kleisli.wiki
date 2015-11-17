@@ -101,27 +101,30 @@ ou avec la fonction andThen de kleisli
 >val compositionK = divisionK andThen logarithmeK
 
 Une troisième manière de composition est possible avec l'opérateur >==> et l'opérateur <==< qui est différent des autres types de composition, en fait il suffit de partir d’un seul Kleisli par exemple Kleisli de [M,A,B] et de le composer avec une fonction du type B => M[C] pour aboutir à un Kleisli du triplet [M,A,C] :
-
->val compositionK = divisionK >==> logarithme
-
+```
+	val compositionK = divisionK >==> logarithme
+```
 ou
->val compositionK = logarithmeK  <==< division
-
+```
+val compositionK = logarithmeK  <==< division
+```
 Il est à noter que toutes les compositions ci dessus vont nous conduire aux mêmes résultats.
 
 Enfin, il ne reste plus que d'appliquer le Kleisli résultant compositionK sur des inputs :
->compositionK(0)     // renvoie None  (échoue à la première fonction division)
-compositionK(-10)     // renvoie None  (échoue à la deuxième fonction logarithme )
-compositionK(100)     // renvoie Some(0.0)
-compositionK(2)        // renvoie Some(3.912023005428146)
-
+```
+	compositionK(0)     // renvoie None  (échoue à la première fonction division)
+	compositionK(-10)     // renvoie None  (échoue à la deuxième fonction logarithme )
+	compositionK(100)     // renvoie Some(0.0)
+	compositionK(2)        // renvoie Some(3.912023005428146)
+```
 #Transformation de Kleisli
 
 On se suppose maintenant qu’on voudrait lire une valeur de la console et la fournir à compositionK. On suppose qu’on a déjà la fonction lireConsole qui va essayer de lire un Double de la console et renvoie un Try[Double]
->def lireConsole(u : Unit) : Try [Double] = Try(Console.readLine("Entrer une valeur :").toDouble)
+
+	def lireConsole(u : Unit) : Try [Double] = Try(Console.readLine("Entrer une valeur :").toDouble)
 
 Définissons un Kleisli lireConsoleK :
->val lireConsoleK = Kleisli { lireConsole }
+	val lireConsoleK = Kleisli { lireConsole }
 
 La fonction lireConsole est du type : Unit => Try[Double] donc on obtient un Kleisli caractérisé par le triplet : [Try, Unit, Double], alors qu'on aimerait bien l’enchaîner avec un Kleisli du type : [Option,Double,Double].
 Il faudrait donc transformer Kleisli de [Try, Unit, Double] en un Kleisli de [Option, Unit, Double].
@@ -137,14 +140,17 @@ Définissons tout d'abord une fonction paramétrée T : transform[T] qui permett
 
 Par la suite, il suffit de fournir la fonction transform à la fonction mapK afin de créer un Kleisli de [Option, Unit, Double] à partir d’un Kleisli de [Try, Unit, Double].
 Finalement, il ne reste plus que de composer la fonction compositionK avec lireConsoleK transformée avec la fonction transform, on obtient donc Kleisli de [Option, Unit, Double] :
-> val deuxiemeCompositionK =  compositionK <=< (lireConsoleK mapK transform)
+```
+ val deuxiemeCompositionK =  compositionK <=< (lireConsoleK mapK transform)
+```
 
 Exécutons deuxiemeCompositionK et comparons son résultat avec compositionK :
->deuxiemeCompositionK()  //    Entrer une valeur : 2
+```
+deuxiemeCompositionK()  //    Entrer une valeur : 2
                                            //    Some(3.912023005428146)
 
->compositionK(2)        //     Some(3.912023005428146)
-
+compositionK(2)        //     Some(3.912023005428146)
+```
 #Conclusion
 
 Dans cet article, on a montré la composition de Kleisli pour des fonctions qui renvoient un Try ou une Option. Il serait possible de réaliser cette composition pour des fonctions qui renvoient d’autres types monadiques comme Future ou Either.
