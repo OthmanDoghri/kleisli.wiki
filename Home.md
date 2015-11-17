@@ -63,19 +63,19 @@ Bien que ces deux écritures réalisent bien la composition de deux fonctions, m
 
 #Méthode de composition de Kleisli
 
-Kleisli permet de faire composer deux fonctions d’une manière abstraite grâce aux opréateurs qu’il propose.
+Kleisli permet de composer deux fonctions d’une manière abstraite grâce aux opréateurs qu’il propose.
 En effet, Kleisli est caractérisé par le triplet [M,A,B] tel que :
 - M est une enveloppe de type tel que M[B] est le type de retour de la fonction.
 - A est le type de départ de la fonction
 - B est le type du résultat en cas de succès.
 
-Un Kleisli caractérisé par le triplet [M,A,B] est le résultat d’emballage d’une fonction du type : A => M[B]
+Un Kleisli caractérisé par le triplet [M,A,B] est le résultat de l’emballage d’une fonction du type : A => M[B]
 
 En réalité, M[B] est une monade disposant des deux fonctions :
 -    unit ou return de type : `B => M[B]`
 -    bind de type : `M[B] => (B => M[C]) => M[C]` qui est représentée par la fonction flatMap.
 
-Dans la suite, on va utiliser Kleisli de la librairie scalaz qui est une librairie scala dédiée à la programmation fonctionnelle.
+Dans la suite, on va utiliser Kleisli de la librairie [scalaz](https://github.com/scalaz/scalaz/blob/series/7.2.x/core/src/main/scala/scalaz/Kleisli.scala) qui est une librairie scala dédiée à la programmation fonctionnelle.
 
 Dans notre cas, la fonction division est du type : Double => Option[Double] et la fonction logarithme est du type : Double => Option[Double]. Donc on pourrait très bien les emballer dans un type de Kleisli comme suit :
 
