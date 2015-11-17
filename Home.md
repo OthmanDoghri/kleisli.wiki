@@ -1,19 +1,31 @@
-Composition de Kleisli
-===================  
+-	Title: Composition de Kleisli
+-	Sections
+	-	Architecture & Design
+	-	Développement
+-	Sujets
+	-	Programmation Fonctionnelle
+	- Composition
+	- Kleisli
+	- Monades
+	- Scala
+	- Langages JVM
 
+-	Summary: 
+
+---
 
 La composition des fonctions est une technique en programmation qui permet de construire des fonctions complexes à partir des fonctions simples. Lors de l’exécution, on aura un pipeline dans lequel le résultat de la première fonction est transmis à la deuxième et ainsi de suite.
 Cependant, comment construire ce pipeline tout en considérant le risque d’échec lors de l’exécution des fonctions ?
 
 Supposons qu'on voudrait implémenter la composition des deux fonctions suivantes :
 
-![enter image description here](http://chart.googleapis.com/chart?cht=tx&chl=f%28x%29%20=%20%5Cfrac%7B100%7D%7Bx%7D%20%20%5C:%20%5C:%20avec%20%5C:%20%20x%20%5Cneq%20%200)
+![enter image description here](f.png)
 
-![enter image description here](http://chart.googleapis.com/chart?cht=tx&chl=et%5C:%5C:%20%20%20g%28x%29=Log%28x%29%5C:%20%5C:%20avec%5C:%20%20x%3E%200)
+![enter image description here](g.png)
 
 La composition donne la fonction h(x) :
 
-![enter image description here](http://chart.googleapis.com/chart?cht=tx&chl=h%28x%29=Log%28%5Cfrac%7B100%7D%7Bx%7D%29%20%20%5C:%20avec%20%5C:%20%20x%20%3E%20%200)
+![enter image description here](h.png)
 
 Dans cet article, on va essayer d’implémenter cette composition afin d’aboutir à une écriture qui soit équivalente à l’écritue mathématique de composition des fonctions :
 h = g ○ f
@@ -26,7 +38,7 @@ Commençant d’abord par déclarer les fonctions division et logarithme :
 
 > def division( x : Int ) : Option[Double] =   if (x != 0) Some( 100 / x ) else None
 
-> def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None  
+> def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
 
 Ces fonctions retournent une Option, qui est une enveloppe de type qui pourrait contenir les deux cas, soit le cas de succès, soit le cas d'échec.
 La question qui se pose est : comment composer ces deux fonctions, tout en évitant de gérer à chaque fois le cas d'erreur ?
@@ -140,11 +152,11 @@ Othman DOGHRI est principalement développeur autour des technologies JAVA. Il a
 
 Section
 -----------
-Architecture & Design, Développement
+, Développement
 
 Tag
 -----
-Programmation Fonctionnelle, Composition, Kleisli, Monades, Scala, Langages JVM
+
 
 Références
 ----------------
