@@ -19,16 +19,16 @@ Cependant, comment construire ce pipeline tout en considérant le risque d’éc
 
 Supposons qu'on voudrait implémenter la composition des deux fonctions suivantes :
 
-`f(x)= 100/x avec x!=0`
+`f(x) = 100/x avec x!=0`
 
 `g(x) = Log(x) avec x > 0`
 
 La composition donne la fonction h(x) :
 
-`h(x)= Log(100/x) avec x > 0`
+`h(x) = Log(100/x) avec x > 0`
 
 Dans cet article, on va essayer d’implémenter cette composition afin d’aboutir à une écriture qui soit équivalente à l’écritue mathématique de composition des fonctions :
-h = g ○ f
+`h = g ○ f`
 
 Dans ce qui suit, on va utiliser Scala comme langage de programmation.
 
@@ -49,10 +49,12 @@ Il est possible de faire cette composition grâce à la fonction flatMap des Opt
 > def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
 
 ou avec le for-comprehension de Scala :
->def composition(x : Double)  : Option[Double] = for{
+```
+def composition(x : Double)  : Option[Double] = for{
 							                 y <- division(x)
-					                                 z <- logarithme(y)
-                        } yield z
+					                     z <- logarithme(y)
+                        			} yield z
+```
 
 Bien que ces deux écritures réalisent bien la composition de deux fonctions, mais elles ne sont pas proches de l’écriture mathématique de composition vers laquelle on voudrait aboutir qui est : h = g ○ f.
 Le but est d’ecrire cette composition sans faire référence aux arguments afin d’arriver à une expression décrite que par des fonctions.
@@ -68,14 +70,15 @@ En effet, Kleisli est caractérisé par le triplet [M,A,B] tel que :
 Un Kleisli caractérisé par le triplet [M,A,B] est le résultat d’emballage d’une fonction du type : A => M[B]
 
 En réalité, M[B] est une monade disposant des deux fonctions :
--    unit ou return de type : A => M[A]
--    bind de type : M[A] => (A => M[B]) => M[B] qui est représentée par la fonction flatMap.
+-    unit ou return de type : `A => M[A]`
+-    bind de type : `M[A] => (A => M[B]) => M[B]` qui est représentée par la fonction flatMap.
 
 Dans la suite, on va utiliser Kleisli de la librairie scalaz qui est une librairie scala dédiée à la programmation fonctionnelle.
 
 Dans notre cas, la fonction division est du type : Double => Option[Double] et la fonction logarithme est du type : Double => Option[Double]. Donc on pourrait très bien les emballer dans un type de Kleisli comme suit :
->val divisionK       =  Kleisli {    division    }
-val logarithmeK =  Kleisli {  logarithme  }
+
+> val divisionK       =  Kleisli {    division    }
+> val logarithmeK =  Kleisli {  logarithme  }
 
 divisionK et logarithmeK sont deux Kleisli caractérisés par le triplet : [Option,Double,Double].
 
@@ -147,14 +150,13 @@ Exécutons deuxiemeCompositionK et comparons son résultat avec compositionK :
 Dans cet article, on a montré la composition de Kleisli pour des fonctions qui renvoient un Try ou une Option. Il serait possible de réaliser cette composition pour des fonctions qui renvoient d’autres types monadiques comme Future ou Either.
 Sous le capot la composition de Kleisli, il y a des concepts algébriques qui proviennent essentiellement de [la théorie des catégories](https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_cat%C3%A9gories) que je vous invite à découvrir.
 
-#BIO
+#Références
+
+* [https://github.com/scalaz/scalaz/blob/series/7.2.x/core/src/main/scala/scalaz/Kleisli.scala](https://github.com/scalaz/scalaz/blob/series/7.2.x/core/src/main/scala/scalaz/Kleisli.scala)
+* [http://www.casualmiracles.com/2012/07/02/a-small-example-of-kleisli-arrows/](http://www.casualmiracles.com/2012/07/02/a-small-example-of-kleisli-arrows/)
+* [http://eed3si9n.com/learning-scalaz/Composing+monadic+functions.html](http://eed3si9n.com/learning-scalaz/Composing+monadic+functions.html)
+* [https://fr.wikipedia.org/wiki/Monade_%28informatique%29](https://fr.wikipedia.org/wiki/Monade_%28informatique%29)
+
+#À propos de l'Auteur
 
 Othman DOGHRI est principalement développeur autour des technologies JAVA. Il a participé à l’étude et développement de plusieurs projets de systèmes d’informations. Il est passionné par les nouvelles technologies et intéressé par les paradigmes de programmation, particulièrement la programmation fonctionnelle.
-
-Références
-----------------
-
-[https://github.com/scalaz/scalaz/blob/series/7.2.x/core/src/main/scala/scalaz/Kleisli.scala](https://github.com/scalaz/scalaz/blob/series/7.2.x/core/src/main/scala/scalaz/Kleisli.scala)
-[http://www.casualmiracles.com/2012/07/02/a-small-example-of-kleisli-arrows/](http://www.casualmiracles.com/2012/07/02/a-small-example-of-kleisli-arrows/)
-[http://eed3si9n.com/learning-scalaz/Composing+monadic+functions.html](http://eed3si9n.com/learning-scalaz/Composing+monadic+functions.html)
-[https://fr.wikipedia.org/wiki/Monade_%28informatique%29](https://fr.wikipedia.org/wiki/Monade_%28informatique%29)
