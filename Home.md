@@ -37,7 +37,7 @@ Dans ce qui suit, on va utiliser Scala comme langage de programmation.
 Commençant d’abord par déclarer les fonctions division et logarithme :
 
 ```
- def division( x : Int ) : Option[Double] =   if (x != 0) Some( 100 / x ) else None
+ def division( x : Int ) : Option[Double] = if (x != 0) Some( 100 / x ) else None
  def logarithme(x : Int) : Option[Double] = if (x > 0) Some(Math.log(x)) else None
 ```
 
@@ -46,7 +46,7 @@ La question qui se pose est : comment composer ces deux fonctions, tout en évit
 
 #Méthodes classiques de composition
 
-Il est possible de faire cette composition grâce à la fonction flatMap des Options, la composition des deux fonctions division et logarithme peut s’écrire de cette forme :
+Il est possible de faire cette composition grâce à la fonction flatMap des Options, la composition des deux fonctions division et logarithme peut s’écrire sous cette forme :
 ```
 def composition(x : Double) : Option[Double] = division(x) flatMap logarithme
 ```
