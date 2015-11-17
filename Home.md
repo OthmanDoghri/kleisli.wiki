@@ -144,7 +144,7 @@ Architecture & Design, Développement
 
 Tag
 -----
-Programmation Fonctionnelle, Composition, Kleisli, Monades, Scala, Langages JVM
+Programmation Fonctionnelle, Composition, Kleisli, Monades, Scala, Langages JVM, scalaz
 
 Références
 ----------------
