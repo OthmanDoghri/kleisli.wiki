@@ -82,8 +82,12 @@ Dans la suite, on va utiliser Kleisli de la librairie scalaz qui est une librair
 
 Dans notre cas, la fonction division est du type : Double => Option[Double] et la fonction logarithme est du type : Double => Option[Double]. Donc on pourrait très bien les emballer dans un type de Kleisli comme suit :
 
-> val divisionK       =  Kleisli {    division    }
-> val logarithmeK =  Kleisli {  logarithme  }
+```
+ val divisionK   =  Kleisli {    division    }
+```
+```
+ val logarithmeK =  Kleisli {  logarithme  }
+```
 
 divisionK et logarithmeK sont deux Kleisli caractérisés par le triplet : [Option,Double,Double].
 
